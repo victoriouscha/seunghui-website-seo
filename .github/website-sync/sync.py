@@ -54,6 +54,9 @@ def infer_program(t):
     if re.search(r'에이전트|agent|\bAX\b',t,re.I): return 'ai-agent-ax'
     if re.search('AI|인공지능',t,re.I): return 'generative-ai'
     return ''
+def label(r):
+    title=norm(r['title']);org=norm(r['org'])
+    return title if org in title else org+' '+title
 def key(r): return (norm(r['title']),norm(r['org']),norm(r['period']))
 def parse_workbook(path):
     wb=load_workbook(path,read_only=True,data_only=False)
@@ -127,11 +130,11 @@ def match_records(rows, old):
             if any(norm(a[k])!=norm(o[k]) for k in FIELDS):
                 a['generated']=True
                 if not a['path']: a['path']='training/'+a['id']+'.html'
-                a['label']=norm(a['org']+' '+a['title'])
+                a['label']=label(a)
             else: a=dict(o)
         else:
             id='training-auto-'+hashlib.sha256('\x1f'.join(key(a)).encode()).hexdigest()[:16]
-            a.update(id=id,path='training/'+id+'.html',label=norm(a['org']+' '+a['title']),generated=True)
+            a.update(id=id,path='training/'+id+'.html',label=label(a),generated=True)
         result.append(a)
     if len({a['id'] for a in result})!=len(result): fail('교육 식별자 충돌')
     return sorted(result,key=lambda r:r['id'])
