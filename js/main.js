@@ -19,6 +19,21 @@ if (navToggle && navMenu) {
   });
   navMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 }
+// Older mobile browsers ignore scroll-padding-top during fragment navigation.
+if (navbar && window.CSS && !window.CSS.supports('font-size','clamp(1rem,2vw,2rem)')) {
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
+    const hash = a.getAttribute('href');
+    const section = hash && document.getElementById(hash.slice(1));
+    if (!section) return;
+    e.preventDefault();
+    closeMenu();
+    if (window.location.hash !== hash) window.history.pushState(null,'',hash);
+    const top = Math.max(0,section.getBoundingClientRect().top + window.pageYOffset - navbar.offsetHeight - 20);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:top,left:0,behavior:reduced?'auto':'smooth'});
+  }));
+}
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && navMenu && navToggle && navMenu.classList.contains('active')){
     closeMenu();
