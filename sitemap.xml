@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://seunghui.com/</loc>
-  </url>
+  <url><loc>https://seunghui.com/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://seunghui.com/experience.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://seunghui.com/insights.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://seunghui.com/programs/ai-agent-ax.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://seunghui.com/programs/generative-ai-automation.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://seunghui.com/programs/vibe-coding.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://seunghui.com/programs/ai-teaching.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://seunghui.com/programs/local-llm-rag.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://seunghui.com/programs/ai-research.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://seunghui.com/programs/generative-ai.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://seunghui.com/programs/ai-data-analysis.html</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>
