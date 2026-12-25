@@ -1,0 +1,130 @@
+name: Website training sync
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preview: validate only; publish: commit and deploy'
+        type: choice
+        options: [preview, publish]
+        default: preview
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - '*.txt'
+      - '*.xml'
+      - 'css/**'
+      - 'js/**'
+      - 'images/**'
+      - 'training/**'
+      - 'programs/**'
+
+concurrency:
+  group: website-sync-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.WEBSITE_AUTO_DEPLOY == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+    outputs:
+      publish: ${{ steps.decision.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install minimal dependencies
+        run: python -m pip install -r .github/website-sync/requirements.txt
+      - name: Authenticate to Google Drive using WIF
+        if: github.event_name != 'push'
+        id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: seunghui-website-automation
+          workload_identity_provider: projects/472718520358/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+          service_account: website-automation@seunghui-website-automation.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Download private XLSX
+        if: github.event_name != 'push'
+        env:
+          DRIVE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          DRIVE_FILE_ID: ${{ secrets.DRIVE_FILE_ID }}
+        run: python .github/website-sync/download.py "$RUNNER_TEMP/education.xlsx"
+      - name: Generate and validate changed training pages
+        if: github.event_name != 'push'
+        run: python .github/website-sync/sync.py --xlsx "$RUNNER_TEMP/education.xlsx"
+      - name: Validate manually updated pages
+        if: github.event_name == 'push'
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python - <<'PY'
+          import sys,json
+          from pathlib import Path
+          sys.path.insert(0,'.github/website-sync')
+          import sync
+          sync.validate(Path('.').resolve(),json.loads(Path(sync.STATE).read_text())['records'])
+          PY
+      - name: Delete temporary workbook
+        if: always()
+        run: rm -f "$RUNNER_TEMP/education.xlsx"
+      - name: Decide publish
+        id: decision
+        env:
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          echo "publish=false" >> "$GITHUB_OUTPUT"
+          if [[ "$EVENT" == workflow_dispatch && "$MODE" == preview ]]; then
+            echo "Preview complete; no repository write or deployment."
+            exit 0
+          fi
+          if [[ "$EVENT" == schedule && -z "$(git status --porcelain)" ]]; then
+            echo "No changes; skipping deployment."
+            exit 0
+          fi
+          if [[ "$EVENT" != push && -n "$(git status --porcelain)" ]]; then
+            git add -- index.html experience.html llms.txt sitemap.xml programs/ training/ .github/website-sync/records.json
+            if ! git diff --cached --quiet; then
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git commit -m "Update public education records"
+              git push origin HEAD:main
+            fi
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+      - name: Package only public website files
+        if: steps.decision.outputs.publish == 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/public-site"
+          cp -a index.html experience.html insights.html robots.txt sitemap.xml llms.txt css js images programs training "$RUNNER_TEMP/public-site/"
+          if [[ -f CNAME ]]; then cp CNAME "$RUNNER_TEMP/public-site/"; fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.decision.outputs.publish == 'true'
+        with:
+          path: ${{ runner.temp }}/public-site
+  deploy:
+    if: needs.sync.outputs.publish == 'true'
+    needs: sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy
