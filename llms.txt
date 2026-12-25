@@ -1,0 +1,29 @@
+# 차승희 박사 (Seunghui Cha)
+
+> 컴퓨터공학 박사, 교육공학 박사과정 수료. 기업·대학·공공기관 대상 AI 융합 교육 전문가.
+
+## 전문가 및 교육 정보
+
+- [공식 홈페이지](https://seunghui.com/): 프로필, 교육 분야, FAQ 및 교육 문의.
+- [교육·연구 활동 및 공개 강의 실적](https://seunghui.com/experience.html): 실제 공개 사례와 외부 출처.
+- [AI 전문 저서·연재 칼럼](https://seunghui.com/insights.html): 공저 및 공개 칼럼.
+
+## 교육 분야
+
+- [AI 에이전트 및 AX 교육](https://seunghui.com/programs/ai-agent-ax.html): 반복 업무를 AI가 처리할 수 있도록 업무 흐름을 분석하고, 에이전트의 역할·권한·검증 절차를 설계하는 실습 중심 과정입니다.
+- [생성형 AI 업무 자동화 교육](https://seunghui.com/programs/generative-ai-automation.html): 보고서, 회의록, 엑셀 분석과 문서 취합 등 반복 업무를 찾아 실제 산출물이 만들어지는 자동화 흐름을 설계합니다.
+- [바이브 코딩 교육](https://seunghui.com/programs/vibe-coding.html): 자연어로 요구사항을 정의하고 생성형 AI의 도움으로 직접 웹앱이나 작은 업무 도구를 제작하는 교육입니다.
+- [AI 기반 혁신 교수법 교육](https://seunghui.com/programs/ai-teaching.html): 교육공학의 교수설계 원리에 생성형 AI를 결합해 실제 교과목의 수업자료, 활동, 평가도구와 학습지원 환경을 설계합니다.
+- [로컬 LLM 및 RAG 교육](https://seunghui.com/programs/local-llm-rag.html): 클라우드와 로컬 언어 모델을 비교하고, 신뢰할 수 있는 자료를 검색한 뒤 답변에 반영하는 RAG 기반의 맞춤형 서비스를 구축합니다.
+- [AI 활용 연구 및 논문 작성 교육](https://seunghui.com/programs/ai-research.html): 연구 질문 정리, 문헌 분석과 초안 작성에 AI를 활용하되 연구자의 검증과 책임을 중심으로 연구 과정을 설계합니다.
+- [생성형 AI 활용 교육](https://seunghui.com/programs/generative-ai.html): 생성형 AI의 작동 방식과 한계를 이해하고, 실생활·업무·교육에서 필요한 정보를 생산하고 확인하는 역량을 기르는 과정입니다.
+- [AI·데이터 분석 교육](https://seunghui.com/programs/ai-data-analysis.html): 엑셀 등의 표 데이터를 정리하고 분석해 시각화와 보고서로 연결하며, AI 결과의 근거를 검토하는 교육입니다.
+
+## 공개 외부 자료
+
+- [YES24 저자 프로필](https://www.yes24.com/product/author/521124)
+- [호오컨설팅 강사 프로필](https://hooh.kr/sub/teacher/view.asp?m_idx=43838)
+- [파이낸스투데이 교육 보도](https://www.fntoday.co.kr/news/articleViewAmp.html?idxno=388896)
+- [한국강사신문 · 데이터 비교 분석 자동화](https://www.lecturernews.com/news/articleView.html?idxno=213989)
+- [한국강사신문 · 재설계의 3단계 공식](https://www.lecturernews.com/news/articleView.html?idxno=200187)
+- [영남대학교 로봇공학과 공식 공지](https://www.yu.ac.kr/robotics/community/notice.do?articleNo=230809453&mode=view)
