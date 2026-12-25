@@ -28,7 +28,27 @@ def put(root,p,s):
     f=root/p; f.parent.mkdir(parents=True,exist_ok=True)
     if not f.exists() or f.read_text(encoding='utf-8')!=s: f.write_text(s,encoding='utf-8')
 def jdump(x): return json.dumps(x,ensure_ascii=False,indent=2).replace('<','\\u003c')
+def normalize_period(value):
+    if isinstance(value,(date,datetime)): return norm(value)
+    raw=str(value or '').strip()
+    parts=[norm(v) for v in re.split(r'[\n,;]+',raw) if norm(v)]
+    if len(parts)<=1: return norm(raw)
+    dates=[]
+    for part in parts:
+        if not re.fullmatch(r'\d{4}[.\-/]\d{1,2}[.\-/]\d{1,2}',part):
+            fail('복수 교육일자는 각 날짜를 YYYY.MM.DD 형식으로 입력하세요')
+        dates.append(datekey(part))
+    if len(set(dates))!=len(dates): fail('하나의 교육과정에 중복 날짜가 있습니다')
+    return ', '.join(d.strftime('%Y.%m.%d') for d in sorted(dates))
+
+def explicit_dates(period):
+    parts=period.split(', ')
+    if all(re.fullmatch(r'\d{4}[.\-/]\d{1,2}[.\-/]\d{1,2}',p) for p in parts):
+        return {datekey(p) for p in parts}
+    return set()
+
 def datekey(s):
+    if ', ' in s: return datekey(s.split(', ')[0])
     m=re.fullmatch(r'(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})(?:(?:~|–|-)\s*(?:(\d{4})[.\-/])?(?:(\d{1,2})[.\-/])?(\d{1,2})?)?',s)
     if not m: fail('교육기간 형식 오류: YYYY.MM.DD 또는 기간 형식 필요')
     y,mo,d,ey,em,ed=m.groups(); start=date(int(y),int(mo),int(d))
@@ -77,7 +97,7 @@ def parse_workbook(path):
                     if not any(norm(val(r,k)) for k in ('교육 및 특강명','교육기관명','교육기간')): continue
                     pub=norm(val(r,'공개 여부')).upper()
                     if pub not in ('','Y','N','공개','비공개'): fail(f'{n}행 공개 여부는 Y/N만 허용')
-                    title=multi(val(r,'교육 및 특강명'));org=norm(val(r,'교육기관명'));period=norm(val(r,'교육기간'))
+                    title=multi(val(r,'교육 및 특강명'));org=norm(val(r,'교육기관명'));period=normalize_period(val(r,'교육기간'))
                     if not all((title,org,period)): fail(f'{n}행 필수 항목 누락')
                     datekey(period)
                     note=norm(val(r,'비고'));detail=multi(val(r,'교육 상세 내용'))
@@ -99,12 +119,34 @@ def parse_workbook(path):
     finally: wb.close()
     if len(found)!=1 or not found[0]: fail('교육 실적 표가 비어 있거나 발견되지 않았습니다')
     if len({key(r) for r in found[0]})!=len(found[0]): fail('동일 교육기관·제목·기간의 중복 행')
+    dates_by_course=collections.defaultdict(set)
+    for r in found[0]:
+        if not r['public']: continue
+        course=key(r)[:2]; dates=explicit_dates(r['period'])
+        if dates & dates_by_course[course]: fail('같은 교육과정의 교육일자가 여러 행에 중복됩니다')
+        dates_by_course[course].update(dates)
     return found[0]
 
-def match_records(rows, old):
+def match_records(rows, old, aliases=None):
+    if aliases is None: aliases=[]
     old_map={key(r):r for r in old}
     matches={i:old_map[key(r)] for i,r in enumerate(rows) if key(r) in old_map}
     used={r['id'] for r in matches.values()}
+    # An explicitly grouped list may consolidate older individual records of
+    # exactly the same course, provided every earlier date is still present.
+    for i,r in enumerate(rows):
+        dates=explicit_dates(r['period'])
+        if i in matches or not r['public'] or len(dates)<2: continue
+        candidates=[o for o in old if o['id'] not in used and key(o)[:2]==key(r)[:2]
+                    and explicit_dates(o['period']) and explicit_dates(o['period'])<=dates]
+        if not candidates: continue
+        primary=min(candidates,key=lambda o:(not bool(o['path']),datekey(o['period']),o['id']))
+        matches[i]=primary;used.update(o['id'] for o in candidates)
+        for o in candidates:
+            if o['id']==primary['id']: continue
+            for alias in aliases:
+                if alias['target_id']==o['id']: alias['target_id']=primary['id']
+            aliases.append({'old_id':o['id'],'path':o['path'],'period':o['period'],'target_id':primary['id']})
     for i,r in enumerate(rows):
         if i in matches: continue
         candidates=[o for o in old if o['id'] not in used and sum(a==b for a,b in zip(key(o),key(r)))>=2]
@@ -182,14 +224,45 @@ def detail_page(template,r,today):
     body=f'<article class="detail-article"><div class="detail-tags">{esc(r["category"])} · {esc(r["status"])}</div><h2>교육 개요</h2><p>{esc(description)}</p><dl class="record-facts">{f}</dl>{extra}<p>{status}</p>{program}<div class="inquiry-panel"><h2>맞춤형 교육 문의</h2><p>교육 대상, 희망 주제와 일정에 맞춰 교육 과정을 협의합니다.</p><a class="btn btn-primary" href="../index.html#contact">교육 문의</a></div><p><a href="../experience.html#{r["id"]}">전체 교육 실적 목록으로 돌아가기</a></p></article>'
     return re.sub(r'<article class="detail-article">.*?</article>',lambda _:body,s,count=1,flags=re.S)
 
-def validate(root,records):
+def redirect_page(alias,target):
+    if not alias['path'].startswith('training/') or not target['path'].startswith('training/'):
+        fail('통합 교육 상세 페이지 경로 오류')
+    url=BASE+target['path']; rel=Path(target['path']).name
+    title=target['label']+' – 이전 주소 ('+alias['period']+')'
+    return (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>{esc(title)} | 차승희 박사</title><link rel="canonical" href="{esc(url)}">'
+            f'<meta http-equiv="refresh" content="0; url={esc(rel)}">'
+            f'<link rel="stylesheet" href="../css/style.css"></head><body class="detail-page">'
+            f'<main class="container"><h1>통합 교육과정 안내</h1>'
+            f'<p>이 교육 이력은 통합 교육과정으로 이전되었습니다.</p>'
+            f'<p><a href="{esc(rel)}">{esc(target["label"])} 상세 보기</a></p>'
+            f'</main></body></html>')
+
+def validate(root,records,aliases=None):
+    if aliases is None: aliases=json.loads(read(root,STATE)).get('aliases',[])
+    by_id={r['id']:r for r in records}
+    alias_paths={a['path']:a for a in aliases if a['path']}
+    if len(alias_paths)!=sum(bool(a['path']) for a in aliases): fail('통합 이전 주소 중복')
+    if len({a['old_id'] for a in aliases})!=len(aliases): fail('통합 이전 식별자 중복')
+    for a in aliases:
+        if a['old_id'] in by_id or a['target_id'] not in by_id: fail('통합 이전 식별자 오류')
+        if a['path'] and (not (root/a['path']).exists() or not by_id[a['target_id']]['path'] or a['path']==by_id[a['target_id']]['path']): fail('통합 이전 상세 페이지 오류')
     pages=[p for p in root.rglob('*.html') if not any(x.startswith('.') for x in p.relative_to(root).parts)]
     titles=set(); canon=set(); links=0
     for p in pages:
         tree=lh.fromstring(p.read_text(encoding='utf-8'))
         title=tree.xpath('string(//title)'); canonical=tree.xpath('string(//link[@rel="canonical"]/@href)')
-        if not title or title in titles or not canonical or canonical in canon or len(tree.xpath('//h1'))!=1: fail('HTML 제목·canonical·H1 검증 실패: '+p.name)
-        titles.add(title);canon.add(canonical)
+        if not title or title in titles or not canonical or len(tree.xpath('//h1'))!=1: fail('HTML 제목·canonical·H1 검증 실패: '+p.name)
+        titles.add(title)
+        alias=alias_paths.get(p.relative_to(root).as_posix())
+        if alias:
+            target=by_id[alias['target_id']]
+            if canonical!=BASE+target['path'] or tree.xpath('string(//meta[@http-equiv="refresh"]/@content)')!='0; url='+Path(target['path']).name:
+                fail('통합 이전 페이지 canonical·리디렉션 오류: '+p.name)
+        else:
+            if canonical in canon: fail('HTML canonical 중복: '+p.name)
+            canon.add(canonical)
         for js in tree.xpath('//script[@type="application/ld+json"]/text()'): json.loads(js)
         for ref in tree.xpath('//@href | //@src'):
             u=urlsplit(ref)
@@ -206,15 +279,18 @@ def validate(root,records):
     ids={x.get('id') for x in exp.xpath('//article[@data-portfolio-record]')}
     if ids!={x['id'] for x in records}: fail('교육 목록/원본 불일치')
     if not exp.xpath('//*[@id="portfolio-filter"]'): fail('검색 기능 누락')
+    for a in aliases:
+        if not exp.xpath('//*[@id=$id]',id=a['old_id']): fail('통합 이전 목록 앵커 누락')
     for r in records:
         if r['path'] and not (root/r['path']).exists(): fail('교육 상세 누락')
     print(f'Validated {len(records)} training records, {len(pages)} pages and {links} relative links/assets.')
 
 def sync(root,source):
     state=json.loads(read(root,STATE))
-    old=state['records']; records=match_records(parse_workbook(source),old)
-    if sorted(old,key=lambda r:r['id'])==records:
-        validate(root,records);print('No public training data changes.');return False
+    old=state['records']; aliases=[dict(a) for a in state.get('aliases',[])]
+    records=match_records(parse_workbook(source),old,aliases)
+    if sorted(old,key=lambda r:r['id'])==records and aliases==state.get('aliases',[]):
+        validate(root,records,aliases);print('No public training data changes.');return False
     today=datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat()
     old_by_id={r['id']:r for r in old}
     changed=[r for r in records if old_by_id.get(r['id'])!=r]
@@ -231,6 +307,10 @@ def sync(root,source):
     date_label=f'{today[:4]}년 {int(today[5:7])}월 {int(today[8:])}일'
     stats=f'<div class="portfolio-stats"><div><strong>{count}건</strong><span>교육 및 특강 이력</span></div><div><strong>{recent}건</strong><span>{current_year}년 이력</span></div><div><strong>{planned}건</strong><span>{planned_label}</span></div></div>'
     training=f'<h2 id="training-records">교육 및 특강 이력</h2><p>{date_label} 기준 강사 제공 이력에 등록된 교육 및 특강 {count}건입니다. 종료일이 없는 항목은 시작 이력으로 구분했습니다. 복수 차시 교육도 한 항목으로 집계했습니다.</p>'+stats+filter_html+groups(past,original_cards)+f'<h2 id="upcoming">{planned_label} 교육</h2><p>향후 일정은 변경될 수 있으며 완료 실적에는 포함하지 않았습니다.</p>'+groups(future,original_cards)
+    for a in aliases:
+        target=r'(<article class="training-record" id="'+re.escape(a["target_id"])+r'"[^>]*>)'
+        training,n=re.subn(target,lambda m:m[1]+f'<span id="{esc(a["old_id"])}" aria-hidden="true"></span>',training,count=1)
+        if n!=1: fail('통합 교육 목록 앵커 대상 없음')
     experience,n=re.subn(r'<h2 id="training-records">.*?(?=<h2>학력과 연구 경험</h2>)',lambda _:training,experience,count=1,flags=re.S)
     if n!=1: fail('교육 목록 교체 지점 누락')
     description=f'차승희 박사의 교육 및 특강 이력 {count}건, 예정 교육 {planned}건, 학위논문, 국제 학술대회 논문, GEO 마케팅 자문 및 평가위원 활동.'
@@ -254,6 +334,9 @@ def sync(root,source):
     for r in changed:
         if r['generated'] and r['path']:
             put(root,r['path'],detail_page(tmpl,r,today));touched.add(r['path'])
+    by_id={r['id']:r for r in records}
+    for a in aliases:
+        if a['path']: put(root,a['path'],redirect_page(a,by_id[a['target_id']]))
     # Add back-links only for generated training pages, leaving curated links untouched.
     for code in PROGRAMS:
         p=f'programs/{code}.html'; s=read(root,p)
@@ -277,14 +360,17 @@ def sync(root,source):
     listing='<!-- sync-training-start -->\n'+'\n'.join(f'- [{md(r["label"])}]({BASE+r["path"]}): {md(desc(r))}' for r in sorted_records(records) if r['generated'] and r['path'])+'\n<!-- sync-training-end -->\n\n'
     llm=llm.replace('## 등록 이력 요약',listing+'## 등록 이력 요약',1);put(root,'llms.txt',llm)
     sx=read(root,'sitemap.xml')
+    for a in aliases:
+        if a['path']:
+            sx=re.sub(r'(?m)^\s*<url><loc>'+re.escape(BASE+a['path'])+r'</loc>.*?</url>\s*\n','',sx)
     for p in sorted(touched):
         url=BASE+('' if p=='index.html' else p)
         pattern=r'(<url><loc>'+re.escape(url)+r'</loc><lastmod>)[^<]+(</lastmod></url>)'
         sx,n=re.subn(pattern,lambda m:m[1]+today+m[2],sx)
         if not n: sx=sx.replace('</urlset>',f'  <url><loc>{url}</loc><lastmod>{today}</lastmod></url>\n</urlset>')
     put(root,'sitemap.xml',sx)
-    validate(root,records)
-    put(root,STATE,jdump({'version':1,'records':records})+'\n')
+    validate(root,records,aliases)
+    put(root,STATE,jdump({'version':2,'records':records,'aliases':aliases})+'\n')
     print(f'Updated {len(changed)} records; public history {count}, scheduled {planned}.')
     return True
 
