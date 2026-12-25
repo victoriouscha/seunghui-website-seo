@@ -1,0 +1,63 @@
+/* Accessible, crawlable additions, retaining the original green brand. */
+html {scroll-padding-top: 100px}
+body {overflow-wrap: anywhere; word-break: keep-all}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {outline:3px solid #a16207;outline-offset:4px}
+.skip-link {position:absolute;z-index:3000;top:0;left:12px;padding:12px 20px;color:white;background:#14532d;transform:translateY(-150%)}
+.skip-link:focus {transform:translateY(0)}
+.nav-menu {gap:clamp(.6rem,1.4vw,1.5rem)}
+.nav-menu a {font-size:.95rem;white-space:nowrap}
+.nav-brand {white-space:nowrap}
+.hero-description {max-width: 610px}
+.hero-image img {height:auto}
+.course-link {display:inline-block;color:#166534;font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-top:1rem;line-height:1.55}
+.field-card {display:flex;flex-direction:column;align-items:center}
+.field-card p {flex:1}
+.field-card .field-icon {flex:none}
+.geo-section {padding:80px 0;background:white}
+.geo-grid,.evidence-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px}
+.geo-card,.evidence-grid article {border:1px solid #dce8e0;border-radius:16px;box-shadow:var(--shadow-sm);padding:28px;background:white}
+.geo-card h3,.evidence-grid h3 {font-size:1.3rem;color:#14532d;margin-bottom:.8rem}
+.geo-card p,.evidence-grid p {line-height:1.8;margin-bottom:.6rem;color:#374151}
+.geo-card a,.evidence-grid a,.detail-body a:not(.btn) {color:#166534;text-underline-offset:3px}
+.faq-section {background:#f0fdf4}
+.faq-list {max-width:950px;margin:auto;display:grid;gap:14px}
+.faq-item {background:white;border:1px solid #d8e9de;border-radius:12px;padding:22px 26px}
+.faq-item h3 {font-size:1.12rem;color:#14532d;margin-bottom:.5rem}
+.faq-item p {color:#374151;line-height:1.8}
+.detail-header {background:white;border-bottom:1px solid #dce8e0}
+.detail-header .container {display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:18px;padding-bottom:18px}
+.detail-header .nav-brand {text-decoration:none}
+.detail-header nav {display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.detail-header nav a {color:var(--text-dark);text-decoration:none;font-weight:600;font-size:.94rem}
+.detail-header nav a:hover {text-decoration:underline}
+.detail-banner {background:linear-gradient(135deg,#15803d,#14532d);padding:44px 0 48px;color:white}
+.breadcrumbs {display:flex;flex-wrap:wrap;gap:8px;font-size:.94rem;margin-bottom:16px;color:#e6f6eb}
+.breadcrumbs a {color:white}
+.detail-banner h1 {font-size:clamp(1.9rem,4.2vw,3.15rem);line-height:1.25;margin-bottom:18px}
+.detail-banner p {font-size:1.1rem;max-width:900px;line-height:1.8}
+.detail-body {padding-top:48px;padding-bottom:64px}
+.detail-article {max-width:900px;margin:auto}
+.detail-article h2 {font-size:clamp(1.3rem,2.5vw,1.75rem);margin:2.1rem 0 .85rem;color:#14532d}
+.detail-article h2:first-child {margin-top:0}
+.detail-article ul,.detail-article ol {padding-left:1.5rem}
+.detail-article li {padding:.32rem 0}
+.detail-article p {line-height:1.85;margin-bottom:.8rem}
+.detail-tags {display:inline-block;padding:7px 12px;background:#dcfce7;border-radius:8px;color:#14532d;font-weight:700}
+.topic-list {background:#f0fdf4;border-radius:12px;padding:18px 24px 18px 42px!important;border:1px solid #d8e9de}
+.inquiry-panel {margin:2rem 0;background:#f0fdf4;padding:26px;border:1px solid #d8e9de;border-radius:14px}
+.inquiry-panel h2 {margin-top:0}
+.detail-page .footer a {color:white}
+.detail-page .footer p {margin-bottom:.7rem}
+@media (max-width:1024px) { .navbar .container {gap:8px} .nav-menu {gap:.7rem} .nav-menu a {font-size:.85rem} .nav-menu .btn-nav {padding:.45rem .8rem} }
+@media (max-width:850px) {
+  .navbar .nav-toggle {display:flex}
+  .navbar .nav-menu {display:none;position:absolute;top:100%;left:0;right:0;background:white;flex-direction:column;gap:0;padding:12px 20px 20px;max-height:80vh;overflow:auto;box-shadow:var(--shadow-md)}
+  .navbar .nav-menu.active {display:flex}
+  .navbar .nav-menu li {width:100%}
+  .navbar .nav-menu a {display:block;padding:11px;font-size:1rem}
+  .navbar .nav-menu .btn-nav {text-align:center;margin-top:8px}
+  .detail-header .container {align-items:flex-start;flex-direction:column;gap:12px}
+  .detail-header nav {gap:12px 18px}
+}
+@media (max-width:480px) { .geo-section{padding:52px 0}.geo-card,.evidence-grid article,.faq-item{padding:18px}.detail-banner{padding:28px 0 34px}.detail-body{padding-top:32px;padding-bottom:42px}.detail-header nav a{font-size:.88rem}.hero-description br{display:none} }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
