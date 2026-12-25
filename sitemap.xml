@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://seunghui.com/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://seunghui.com/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://seunghui.com/experience.html</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://seunghui.com/insights.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://seunghui.com/insights.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://seunghui.com/programs/ai-agent-ax.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://seunghui.com/programs/generative-ai-automation.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://seunghui.com/programs/vibe-coding.html</loc><lastmod>2026-12-25</lastmod></url>
@@ -15,7 +15,7 @@
   <url><loc>https://seunghui.com/training/gangneung-yeongdong-ai-teaching.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://seunghui.com/training/dalgubeol-ai-literacy.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://seunghui.com/training/food-safety-ai-content.html</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://seunghui.com/training/yu-open-source-llm-agent.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://seunghui.com/training/yu-open-source-llm-agent.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://seunghui.com/training/kyungchang-ai-automation.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://seunghui.com/training/gimhae-public-ai.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://seunghui.com/training/kiu-automotive-hrd-ai.html</loc><lastmod>2026-12-25</lastmod></url>
@@ -25,4 +25,17 @@
   <url><loc>https://seunghui.com/training/training-35.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://seunghui.com/training/training-36.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://seunghui.com/training/training-auto-3d1c6fc65915897f.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://seunghui.com/audiences/corporate.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://seunghui.com/audiences/faculty.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://seunghui.com/audiences/public-sector.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://seunghui.com/audiences/researchers.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://seunghui.com/audiences/university.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://seunghui.com/guides/course-chatbot.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://seunghui.com/guides/enterprise-agents.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://seunghui.com/guides/faculty-ai.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://seunghui.com/guides/geo-strategy.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://seunghui.com/guides/local-rag.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://seunghui.com/guides/research-ai.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://seunghui.com/guides/sme-ax.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://seunghui.com/guides/workflow-automation.html</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

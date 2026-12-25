@@ -8,6 +8,7 @@ from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 from openpyxl import load_workbook
 from lxml import html as lh
+import geo
 
 BASE = 'https://seunghui.com/'
 STATE = '.github/website-sync/records.json'
@@ -93,13 +94,13 @@ def parse_workbook(path):
     try:
         for ws in wb:
             # Only the designated header and the following training rows are read.
-            rows=ws.iter_rows(max_col=20,max_row=10000,values_only=True)
+            rows=ws.iter_rows(max_col=32,max_row=10000,values_only=True)
             for rowno,row in enumerate(rows,1):
                 names=[norm(v) for v in row]
                 if not {'교육 및 특강명','교육기관명','교육기간'}.issubset(names): continue
                 if len(found): fail('교육 실적 표가 여러 개입니다')
                 found.append([])
-                col={name:names.index(name) for name in ['교육 및 특강명','교육기관명','교육기간','비고','교육 상태','교육 분야','관련 강의 분야','교육 상세 내용','공개 여부'] if name in names}
+                col={name:names.index(name) for name in ['교육 및 특강명','교육기관명','교육기간','비고','교육 상태','교육 분야','관련 강의 분야','교육 상세 내용','공개 여부',geo.APPROVAL,*geo.GEO_COLS.values()] if name in names}
                 def val(row,name): return row[col[name]] if name in col else None
                 for n,r in enumerate(rows,rowno+1):
                     if norm(r[0]) and col['교육 및 특강명']!=0: break
@@ -123,7 +124,8 @@ def parse_workbook(path):
                         h=re.search(r'\b(\d+(?:\.\d+)?)\s*시간\s*교육',title)
                         mult=re.fullmatch(r'(\d+(?:\.\d+)?)시간\s*[*×x]\s*(\d+)\s*(?:일|회)?',note)
                         if h and mult and float(h[1])!=float(mult[1])*int(mult[2]): fail(f'{n}행 총 교육 시간 불일치')
-                    found[-1].append(dict(title=title,org=org,period=period,note=note,status=status,category=cat,program=program,detail=detail,public=pub not in ('N','비공개'),row=n))
+                    extra=geo.collect(r,val,n,norm,SENSITIVE) if pub not in ('N','비공개') else {}
+                    found[-1].append(dict(geo=extra,title=title,org=org,period=period,note=note,status=status,category=cat,program=program,detail=detail,public=pub not in ('N','비공개'),row=n))
                 break
     finally: wb.close()
     if len(found)!=1 or not found[0]: fail('교육 실적 표가 비어 있거나 발견되지 않았습니다')
@@ -184,6 +186,7 @@ def match_records(rows, old, aliases=None):
             if o: fail('기존 공개 교육의 비공개 전환은 수동 삭제 확인 필요')
             continue
         a={k:r[k] for k in FIELDS}
+        if r.get('geo'): a['geo']=r['geo']
         a['category']=a['category'] or (o['category'] if o else infer_category(a['title'],a['org']))
         a['program']=a['program'] or (o['program'] if o else infer_program(a['title']))
         if o:
@@ -193,7 +196,12 @@ def match_records(rows, old, aliases=None):
                 a['generated']=True
                 if not a['path']: a['path']='training/'+a['id']+'.html'
                 a['label']=label(a)
-            else: a=dict(o)
+            else:
+                a=dict(o)
+                if r.get('geo'): a['geo']=r['geo']
+                else: a.pop('geo',None)
+                if a.get('geo') and not a['path']:
+                    a['path']='training/'+a['id']+'.html';a['generated']=True
         else:
             id='training-auto-'+hashlib.sha256('\x1f'.join(key(a)).encode()).hexdigest()[:16]
             a.update(id=id,path='training/'+id+'.html',label=label(a),generated=True)
@@ -314,7 +322,9 @@ def sync(root,source):
     old=state['records']; aliases=[dict(a) for a in state.get('aliases',[])]
     records=match_records(parse_workbook(source),old,aliases)
     if sorted(old,key=lambda r:r['id'])==records and aliases==state.get('aliases',[]):
-        validate(root,records,aliases);print('No public training data changes.');return False
+        touched=geo.update(root,records,datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat())
+        geo.sitemap(root,touched,datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat())
+        validate(root,records,aliases);print('No public training data changes.');return bool(touched)
     today=datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat()
     old_by_id={r['id']:r for r in old}
     changed=[r for r in records if old_by_id.get(r['id'])!=r]
@@ -395,6 +405,7 @@ def sync(root,source):
         sx,n=re.subn(pattern,lambda m:m[1]+today+m[2],sx)
         if not n: sx=sx.replace('</urlset>',f'  <url><loc>{url}</loc><lastmod>{today}</lastmod></url>\n</urlset>')
     put(root,'sitemap.xml',sx)
+    geo.sitemap(root,geo.update(root,records,today),today)
     validate(root,records,aliases)
     put(root,STATE,jdump({'version':2,'records':records,'aliases':aliases})+'\n')
     print(f'Updated {len(changed)} records; public history {count}, scheduled {planned}.')

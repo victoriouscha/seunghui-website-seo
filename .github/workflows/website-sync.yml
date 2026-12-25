@@ -19,6 +19,9 @@ on:
       - 'images/**'
       - 'training/**'
       - 'programs/**'
+      - 'audiences/**'
+      - 'guides/**'
+      - '.github/website-sync/**'
 
 concurrency:
   group: website-sync-main
@@ -90,7 +93,7 @@ jobs:
             exit 0
           fi
           if [[ "$EVENT" != push && -n "$(git status --porcelain)" ]]; then
-            git add -- index.html experience.html llms.txt sitemap.xml programs/ training/ .github/website-sync/records.json
+            git add -- index.html experience.html llms.txt sitemap.xml programs/ training/ audiences/ .github/website-sync/records.json
             if ! git diff --cached --quiet; then
               git config user.name 'github-actions[bot]'
               git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -103,7 +106,7 @@ jobs:
         if: steps.decision.outputs.publish == 'true'
         run: |
           mkdir -p "$RUNNER_TEMP/public-site"
-          cp -a index.html experience.html insights.html robots.txt sitemap.xml llms.txt css js images programs training "$RUNNER_TEMP/public-site/"
+          cp -a index.html experience.html insights.html robots.txt sitemap.xml llms.txt css js images programs training audiences guides "$RUNNER_TEMP/public-site/"
           if [[ -f CNAME ]]; then cp CNAME "$RUNNER_TEMP/public-site/"; fi
       - uses: actions/upload-pages-artifact@v3
         if: steps.decision.outputs.publish == 'true'
