@@ -1,6 +1,6 @@
 /* Accessible, crawlable additions, retaining the original green brand. */
 html {scroll-padding-top: 100px}
-body {overflow-wrap: anywhere; word-break: keep-all}
+body {word-wrap: break-word; overflow-wrap: break-word; overflow-wrap: anywhere; word-break: keep-all}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {outline:3px solid #a16207;outline-offset:4px}
 .skip-link {position:absolute;z-index:3000;top:0;left:12px;padding:12px 20px;color:white;background:#14532d;transform:translateY(-150%)}
 .skip-link:focus {transform:translateY(0)}
@@ -14,7 +14,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .field-card p {flex:1}
 .field-card .field-icon {flex:none}
 .geo-section {padding:80px 0;background:white}
-.geo-grid,.evidence-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px}
+.geo-grid,.evidence-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px}
 .geo-card,.evidence-grid article {border:1px solid #dce8e0;border-radius:16px;box-shadow:var(--shadow-sm);padding:28px;background:white}
 .geo-card h3,.evidence-grid h3 {font-size:1.3rem;color:#14532d;margin-bottom:.8rem}
 .geo-card p,.evidence-grid p {line-height:1.8;margin-bottom:.6rem;color:#374151}
@@ -33,11 +33,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .detail-banner {background:linear-gradient(135deg,#15803d,#14532d);padding:44px 0 48px;color:white}
 .breadcrumbs {display:flex;flex-wrap:wrap;gap:8px;font-size:.94rem;margin-bottom:16px;color:#e6f6eb}
 .breadcrumbs a {color:white}
-.detail-banner h1 {font-size:clamp(1.9rem,4.2vw,3.15rem);line-height:1.25;margin-bottom:18px}
+.detail-banner h1 {font-size:1.9rem;font-size:clamp(1.9rem,4.2vw,3.15rem);line-height:1.25;margin-bottom:18px}
 .detail-banner p {font-size:1.1rem;max-width:900px;line-height:1.8}
 .detail-body {padding-top:48px;padding-bottom:64px}
 .detail-article {max-width:900px;margin:auto}
-.detail-article h2 {font-size:clamp(1.3rem,2.5vw,1.75rem);margin:2.1rem 0 .85rem;color:#14532d}
+.detail-article h2 {font-size:1.3rem;font-size:clamp(1.3rem,2.5vw,1.75rem);margin:2.1rem 0 .85rem;color:#14532d}
 .detail-article h2:first-child {margin-top:0}
 .detail-article ul,.detail-article ol {padding-left:1.5rem}
 .detail-article li {padding:.32rem 0}
@@ -70,7 +70,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .portfolio-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 26px}
 .portfolio-stats>div {background:#f0fdf4;border:1px solid #d8e9de;border-radius:12px;padding:20px;text-align:center}
 .portfolio-stats strong,.portfolio-stats span {display:block}
-.portfolio-stats strong {font-size:clamp(1.25rem,3vw,2rem);color:#14532d}
+.portfolio-stats strong {font-size:1.25rem;font-size:clamp(1.25rem,3vw,2rem);color:#14532d}
 .portfolio-stats span {font-size:.9rem;color:#374151}
 .portfolio-filter:not([hidden]) {display:grid;grid-template-columns:minmax(180px,1.8fr) minmax(145px,1fr) minmax(100px,.8fr) auto;gap:12px;align-items:end;background:#f0fdf4;border:1px solid #d8e9de;border-radius:12px;padding:16px;margin:20px 0}
 .portfolio-filter label {font-size:.9rem;font-weight:600;min-width:0}
@@ -80,7 +80,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .record-year {margin:24px 0 32px}
 .year-heading {display:flex;align-items:center;gap:10px;margin:0 0 14px;color:#14532d;font-size:1.35rem}
 .year-heading span {font-size:.9rem;color:#4b5563;font-weight:500}
-.record-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
+.record-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
 .training-record {background:white;border:1px solid #dce8e0;border-radius:12px;padding:19px;box-shadow:var(--shadow-sm);scroll-margin-top:25px}
 .record-top {display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;align-items:center;margin:0 0 10px}
 .record-category {font-size:.8rem;font-weight:600;color:#14532d;background:#dcfce7;padding:4px 8px;border-radius:6px}
@@ -99,4 +99,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:740px){.portfolio-filter:not([hidden]){grid-template-columns:1fr 1fr}.portfolio-filter label:first-child{grid-column:1/-1}.portfolio-filter button{grid-column:1/-1}.portfolio-stats>div{padding:14px 6px}.portfolio-stats span{font-size:.8rem}.record-facts{grid-template-columns:1fr}.record-facts dt{border-bottom:0;padding-bottom:6px}.record-facts dd{padding-top:8px}}
 
 /* GEO extension: retain green brand and responsive layout */
-.hero-specialty{font-size:.77em;line-height:1.4}.geo-hero-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px auto 0}.geo-hero-stats>div{background:#fff;border:1px solid #d8e9de;padding:14px 8px;border-radius:12px;text-align:center;box-shadow:var(--shadow-sm)}.geo-hero-stats strong,.geo-hero-stats span{display:block}.geo-hero-stats strong{font-size:clamp(1.3rem,3vw,2rem);color:#14532d}.geo-hero-stats span{font-size:.9rem;color:#374151}.training-photo{margin:24px 0}.training-photo img{display:block;max-width:100%;height:auto;border-radius:12px}.training-photo figcaption{font-size:.9rem;color:#4b5563}.detail-article blockquote{padding:16px;border-left:4px solid #15803d;background:#f0fdf4;margin:16px 0}.hero-buttons{flex-wrap:wrap}@media(max-width:600px){.geo-hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.geo-hero-stats span{font-size:.8rem}.hero-specialty{font-size:.72em}}
+.hero-specialty{font-size:.77em;line-height:1.4}.geo-hero-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px auto 0}.geo-hero-stats>div{background:#fff;border:1px solid #d8e9de;padding:14px 8px;border-radius:12px;text-align:center;box-shadow:var(--shadow-sm)}.geo-hero-stats strong,.geo-hero-stats span{display:block}.geo-hero-stats strong{font-size:1.3rem;font-size:clamp(1.3rem,3vw,2rem);color:#14532d}.geo-hero-stats span{font-size:.9rem;color:#374151}.training-photo{margin:24px 0}.training-photo img{display:block;max-width:100%;height:auto;border-radius:12px}.training-photo figcaption{font-size:.9rem;color:#4b5563}.detail-article blockquote{padding:16px;border-left:4px solid #15803d;background:#f0fdf4;margin:16px 0}.hero-buttons{flex-wrap:wrap}@media(max-width:600px){.geo-hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.geo-hero-stats span{font-size:.8rem}.hero-specialty{font-size:.72em}}
+
+/* Legacy mobile layout: browsers without modern CSS math (e.g. Chrome 72).
+   Keep the modern rules above unchanged; use margins where flex gap did not exist. */
+@supports not (font-size: clamp(1rem, 2vw, 2rem)) {
+  .hero-credentials i,.about-block h3 i,.experience-column h3 i {margin-right:12px;flex-shrink:0}
+  .hero-buttons > * {margin:0 8px 8px}
+  .hero-social > * + * {margin-left:1rem}
+  .contact-info > * + * {margin-top:20px}
+  .footer-contact i,.social-links i {margin-right:10px}
+  .social-links > * + * {margin-top:.75rem}
+  .navbar .nav-menu > li + li {margin-left:12px}
+  .detail-header nav > * {margin:0 16px 8px 0}
+  .breadcrumbs > * {margin-right:8px}
+  .portfolio-jump > * {margin:0 8px 8px 0}
+  .year-heading > * + * {margin-left:10px}
+  .record-top > * {margin:0 6px 5px 0}
+  .portfolio-filter:not([hidden]) {grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,.8fr) auto}
+  @media (max-width:850px) {
+    .navbar .nav-menu > li + li {margin-left:0}
+    .detail-header nav {margin-top:12px}
+  }
+  @media (max-width:768px) {
+    .social-links > * + * {margin-top:0;margin-left:10px}
+  }
+  @media (max-width:740px) {
+    .portfolio-filter:not([hidden]) {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .geo-grid,.evidence-grid,.record-grid {grid-template-columns:minmax(0,1fr)}
+  }
+}

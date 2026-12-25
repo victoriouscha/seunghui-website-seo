@@ -119,7 +119,7 @@ body {
 .nav-toggle {
     display: none;
     flex-direction: column;
-    gap: 5px;
+    gap: 0;
     background: none;
     border: none;
     cursor: pointer;
@@ -133,6 +133,10 @@ body {
     background: var(--text-dark);
     border-radius: 3px;
     transition: all 0.3s ease;
+}
+
+.nav-toggle span + span {
+    margin-top: 5px;
 }
 
 /* Hero Section */
