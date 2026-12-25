@@ -450,6 +450,20 @@
       "generated": false
     },
     {
+      "title": "생성형 AI 기반 실습활동 자료 제작 실습(Perplexity · Claude · Genspark 활용) 교육",
+      "org": "한국기술교육대학교 능력개발교육원",
+      "period": "2027.01.09",
+      "note": "6시간",
+      "status": "예정",
+      "category": "대학교",
+      "program": "generative-ai",
+      "detail": "",
+      "id": "training-auto-3d1c6fc65915897f",
+      "path": "training/training-auto-3d1c6fc65915897f.html",
+      "label": "한국기술교육대학교 능력개발교육원 생성형 AI 기반 실습활동 자료 제작 실습(Perplexity · Claude · Genspark 활용) 교육",
+      "generated": true
+    },
+    {
       "title": "AI를 활용한 실전 의료 데이터 처리(줌 수업)",
       "org": "라인원격평생교육원",
       "period": "2026.12.14~12.24",

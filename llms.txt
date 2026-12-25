@@ -5,7 +5,7 @@
 ## 전문가 및 교육 정보
 
 - [공식 홈페이지](https://seunghui.com/): 프로필, 교육 분야, FAQ 및 교육 문의.
-- [교육·연구 활동 및 공개 강의 실적](https://seunghui.com/experience.html): 교육 및 특강 이력 31건(2026년 22건), 예정 교육 2건, 학위논문 2편과 국제 학술대회 논문 3편, 자문·평가위원 활동 및 외부 출처.
+- [교육·연구 활동 및 공개 강의 실적](https://seunghui.com/experience.html): 교육 및 특강 이력 31건(2026년 22건), 예정 교육 3건, 학위논문 2편과 국제 학술대회 논문 3편, 자문·평가위원 활동 및 외부 출처.
 - [AI 전문 저서·연재 칼럼](https://seunghui.com/insights.html): 강사 제공 저서 7권, 교육자료 개발 2건 및 공개 연재 칼럼.
 
 ## 교육 분야
@@ -44,13 +44,14 @@
 - [라인원격평생교육원 AI를 활용한 실전 의료 데이터 처리 교육](https://seunghui.com/training/line-medical-data-ai-202612.html): 2026년 12월 14~24일, Zoom 실시간 수업 13회 × 2시간 = 총 26시간.
 
 <!-- sync-training-start -->
+- [한국기술교육대학교 능력개발교육원 생성형 AI 기반 실습활동 자료 제작 실습(Perplexity · Claude · Genspark 활용) 교육](https://seunghui.com/training/training-auto-3d1c6fc65915897f.html): 한국기술교육대학교 능력개발교육원 · 생성형 AI 기반 실습활동 자료 제작 실습(Perplexity · Claude · Genspark 활용) 교육 · 2027.01.09 · 예정 · 6시간
 - [대경대학교 AI특강](https://seunghui.com/training/training-36.html): 대경대학교 · 대경대학교 AI특강 · 2026.09.17-09.18 · 교육 이력 · 10시간
 - [경상남도사회서비스원 직원 AI 역량 강화 교육](https://seunghui.com/training/training-35.html): 경상남도사회서비스원 · 경상남도사회서비스원 직원 AI 역량 강화 교육 · 2026.08.31 · 교육 이력 · 2시간
 <!-- sync-training-end -->
 
 ## 등록 이력 요약 (2026-12-25 기준)
 
-- 교육 및 특강 31건; 예정 교육 2건은 별도 표시. [전체 교육 실적](https://seunghui.com/experience.html#training-records)
+- 교육 및 특강 31건; 예정 교육 3건은 별도 표시. [전체 교육 실적](https://seunghui.com/experience.html#training-records)
 - 자문: LG BX컨텐츠팀 연구원 자문(주제: GEO마케팅) (2026.02.19).
 - 평가: 부안군 스마트경로당 구축사업 평가위원 (2026.11.03).
 - [저서](https://seunghui.com/insights.html#books): 프로그래밍 언어론, 생성형 AI 활용 업무혁신, 이것이 GEO 마케팅이다, AI 활용 선거전략, AI Agent가 공무를 바꾼다 - Genspark 실전 활용으로 시작하는 국가기관·공기업 업무혁신, AI가 고객을 데려오는 시대 - GEO마케팅 완전정복, 피지컬 AI와 에이전틱 AI가 바꾸는 미래 - AI가 몸을 갖는 순간.
