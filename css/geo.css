@@ -61,3 +61,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media (max-width:480px) { .geo-section{padding:52px 0}.geo-card,.evidence-grid article,.faq-item{padding:18px}.detail-banner{padding:28px 0 34px}.detail-body{padding-top:32px;padding-bottom:42px}.detail-header nav a{font-size:.88rem}.hero-description br{display:none} }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Portfolio: original typography, colors and card language */
+.portfolio-article {max-width:1120px}
+.portfolio-jump {display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.portfolio-jump a {border:1px solid #c9e2d0;border-radius:9px;padding:8px 12px;background:#f0fdf4;font-weight:600;text-decoration:none}
+.portfolio-jump a:hover {background:#dcfce7}
+.portfolio-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 26px}
+.portfolio-stats>div {background:#f0fdf4;border:1px solid #d8e9de;border-radius:12px;padding:20px;text-align:center}
+.portfolio-stats strong,.portfolio-stats span {display:block}
+.portfolio-stats strong {font-size:clamp(1.25rem,3vw,2rem);color:#14532d}
+.portfolio-stats span {font-size:.9rem;color:#374151}
+.portfolio-filter:not([hidden]) {display:grid;grid-template-columns:minmax(180px,1.8fr) minmax(145px,1fr) minmax(100px,.8fr) auto;gap:12px;align-items:end;background:#f0fdf4;border:1px solid #d8e9de;border-radius:12px;padding:16px;margin:20px 0}
+.portfolio-filter label {font-size:.9rem;font-weight:600;min-width:0}
+.portfolio-filter input,.portfolio-filter select,.portfolio-filter button {display:block;width:100%;padding:10px 12px;border:1px solid #a9c9b1;border-radius:7px;background:white;color:#1f2937;font:inherit}
+.portfolio-filter button {cursor:pointer;background:#14532d;color:white}
+.portfolio-filter p {grid-column:1/-1;margin:0;font-size:.9rem;color:#14532d}
+.record-year {margin:24px 0 32px}
+.year-heading {display:flex;align-items:center;gap:10px;margin:0 0 14px;color:#14532d;font-size:1.35rem}
+.year-heading span {font-size:.9rem;color:#4b5563;font-weight:500}
+.record-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
+.training-record {background:white;border:1px solid #dce8e0;border-radius:12px;padding:19px;box-shadow:var(--shadow-sm);scroll-margin-top:25px}
+.record-top {display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;align-items:center;margin:0 0 10px}
+.record-category {font-size:.8rem;font-weight:600;color:#14532d;background:#dcfce7;padding:4px 8px;border-radius:6px}
+.record-status {font-size:.8rem;color:#4b5563;font-weight:600}
+.record-status.scheduled {color:#92400e}
+.training-record h3 {font-size:1.06rem;line-height:1.65;margin:0 0 8px;color:#1f2937}
+.training-record p {margin:4px 0;line-height:1.6}
+.record-org {font-weight:600;color:#14532d}
+.record-date,.record-note {font-size:.9rem;color:#4b5563}
+.training-record .course-link {margin-top:11px;font-size:.91rem}
+.record-facts {display:grid;grid-template-columns:minmax(100px,150px) minmax(0,1fr);border:1px solid #d8e9de;border-radius:12px;overflow:hidden;margin:22px 0}
+.record-facts dt,.record-facts dd {padding:13px 18px;border-bottom:1px solid #d8e9de}
+.record-facts dt {font-weight:700;color:#14532d;background:#f0fdf4}
+.record-facts dd {margin:0}
+.record-facts dt:nth-last-of-type(1),.record-facts dd:last-child {border-bottom:0}
+@media(max-width:740px){.portfolio-filter:not([hidden]){grid-template-columns:1fr 1fr}.portfolio-filter label:first-child{grid-column:1/-1}.portfolio-filter button{grid-column:1/-1}.portfolio-stats>div{padding:14px 6px}.portfolio-stats span{font-size:.8rem}.record-facts{grid-template-columns:1fr}.record-facts dt{border-bottom:0;padding-bottom:6px}.record-facts dd{padding-top:8px}}
