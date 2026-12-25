@@ -79,7 +79,7 @@ def audience_pages(root,records):
         evidence=('<h2>관련 공개 교육 이력</h2><ul>'+items+'</ul>') if items else '<h2>관련 전문성 및 연구 이력</h2><p>컴퓨터공학 박사 및 DGIST 연구 경험, 학위논문과 학술대회 논문은 <a href="../experience.html#theses">연구 이력</a>에서 확인할 수 있습니다.</p>'
         body=f'<h2>교육 대상</h2><p>{esc(audience)}</p><h2>추천 교육 내용</h2><ol class="topic-list">'+''.join(f'<li>{esc(x)}</li>' for x in topics)+f'</ol><h2>교육 시간 및 진행 방식</h2><p>{esc(hours)}. 기관 요구에 맞춰 조정하는 제안 과정입니다.</p><h2>예상 실습 산출물</h2><p>{esc(outputs)}</p><h2>관련 강의 과정</h2><ul>'+''.join(f'<li><a href="../programs/{k}.html">{PROGRAM_NAMES[k]}</a></li>' for k in programs)+'</ul>'+evidence
         path=f'audiences/{code}.html'
-        if write(root,path,page(path,title,f'차승희 박사의 {title}. {audience}을 위한 맞춤 실습, 교육 과정 및 관련 공개 활동을 안내합니다.',body,audience=audience)): touched.add(path)
+        if write(root,path,page(path,title,f'차승희 박사의 {title}. 교육 대상: {audience}. 맞춤 실습, 교육 과정 및 관련 공개 활동을 안내합니다.',body,audience=audience)): touched.add(path)
     return touched
 def update(root,records,today):
     touched=audience_pages(root,records)
