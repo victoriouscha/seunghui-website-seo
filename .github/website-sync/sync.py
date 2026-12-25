@@ -47,6 +47,15 @@ def explicit_dates(period):
         return {datekey(p) for p in parts}
     return set()
 
+def period_bounds(s):
+    # A closed date range can also explicitly consolidate earlier sessions.
+    m=re.fullmatch(r'(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})(?:~|–|-)\s*(?:(\d{4})[.\-/])?(?:(\d{1,2})[.\-/])?(\d{1,2})',s)
+    if not m: return None
+    y,mo,d,ey,em,ed=m.groups()
+    start=date(int(y),int(mo),int(d)); end=date(int(ey or y),int(em or mo),int(ed))
+    if end<start: fail('교육 종료일이 시작일보다 앞섭니다')
+    return start,end
+
 def datekey(s):
     if ', ' in s: return datekey(s.split(', ')[0])
     m=re.fullmatch(r'(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})(?:(?:~|–|-)\s*(?:(\d{4})[.\-/])?(?:(\d{1,2})[.\-/])?(\d{1,2})?)?',s)
@@ -135,10 +144,21 @@ def match_records(rows, old, aliases=None):
     # An explicitly grouped list may consolidate older individual records of
     # exactly the same course, provided every earlier date is still present.
     for i,r in enumerate(rows):
-        dates=explicit_dates(r['period'])
-        if i in matches or not r['public'] or len(dates)<2: continue
+        dates=explicit_dates(r['period']); bounds=period_bounds(r['period'])
+        if i in matches or not r['public'] or (len(dates)<2 and not bounds): continue
+        def contained(values):
+            return bool(values) and (all(bounds[0]<=v<=bounds[1] for v in values) if bounds else values<=dates)
         candidates=[o for o in old if o['id'] not in used and key(o)[:2]==key(r)[:2]
-                    and explicit_dates(o['period']) and explicit_dates(o['period'])<=dates]
+                    and contained(explicit_dates(o['period']))]
+        if bounds:
+            # Do not silently absorb overlapping separate rows or interpret a
+            # range as multiple sessions unless existing evidence establishes it.
+            if any(j!=i and x['public'] and key(x)[:2]==key(r)[:2] and
+                   (any(bounds[0]<=v<=bounds[1] for v in explicit_dates(x['period'])) or
+                    (period_bounds(x['period']) and period_bounds(x['period'])[0]<=bounds[1] and period_bounds(x['period'])[1]>=bounds[0]))
+                   for j,x in enumerate(rows)):
+                fail('통합 기간과 동일 교육의 다른 행이 겹칩니다')
+            if len(set().union(*(explicit_dates(o['period']) for o in candidates)))<2: continue
         if not candidates: continue
         primary=min(candidates,key=lambda o:(not bool(o['path']),datekey(o['period']),o['id']))
         matches[i]=primary;used.update(o['id'] for o in candidates)
