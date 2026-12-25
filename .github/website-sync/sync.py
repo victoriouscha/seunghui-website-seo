@@ -136,6 +136,12 @@ def match_records(rows, old):
             id='training-auto-'+hashlib.sha256('\x1f'.join(key(a)).encode()).hexdigest()[:16]
             a.update(id=id,path='training/'+id+'.html',label=label(a),generated=True)
         result.append(a)
+    # Repeated courses on different dates are distinct pages, not duplicate titles.
+    label_counts=collections.Counter(label(a) if a['generated'] else a['label'] for a in result if a['path'])
+    for a in result:
+        if a['generated'] and a['path']:
+            base_label=label(a)
+            a['label']=f"{base_label} ({a['period']})" if label_counts[base_label]>1 else base_label
     if len({a['id'] for a in result})!=len(result): fail('교육 식별자 충돌')
     return sorted(result,key=lambda r:r['id'])
 
