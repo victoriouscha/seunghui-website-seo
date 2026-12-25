@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>차승희 박사 - AI 융합 교육 전문가</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/geo.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -33,60 +34,186 @@
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "@id": "https://seunghui.com/#profile",
-  "url": "https://seunghui.com/",
-  "name": "차승희 박사 - AI 융합 교육 전문가",
-  "inLanguage": "ko",
-  "mainEntity": {
-    "@type": "Person",
-    "@id": "https://seunghui.com/#person",
-    "name": "차승희",
-    "alternateName": [
-      "차승희 박사",
-      "Seunghui Cha"
-    ],
-    "url": "https://seunghui.com/",
-    "image": "https://seunghui.com/images/profile.jpg",
-    "jobTitle": [
-      "AI 융합 교육 전문가",
-      "대학교 컴퓨터공학 겸임교수"
-    ],
-    "description": "컴퓨터공학과 교육공학을 융합한 AI 교육 전문가로 기업·대학·공공기관 대상 생성형 AI, AI 에이전트, AX, 업무 자동화, 바이브 코딩, 로컬 LLM 및 혁신 교수법 교육을 제공합니다.",
-    "knowsAbout": [
-      "인공지능",
-      "컴퓨터공학",
-      "교육공학",
-      "생성형 AI",
-      "AI 에이전트",
-      "바이브 코딩",
-      "AI 전환(AX)",
-      "업무 자동화",
-      "로컬 LLM",
-      "RAG",
-      "AI 기반 혁신 교수법",
-      "AI 활용 연구 및 논문 작성",
-      "AI 데이터 분석",
-      "AI 의료데이터 처리"
-    ]
-  }
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://seunghui.com/#website",
+      "url": "https://seunghui.com/",
+      "name": "차승희 박사 공식 홈페이지",
+      "inLanguage": "ko",
+      "publisher": {
+        "@id": "https://seunghui.com/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://seunghui.com/#profile",
+      "url": "https://seunghui.com/",
+      "name": "차승희 박사 - AI 융합 교육 전문가",
+      "inLanguage": "ko",
+      "mainEntity": {
+        "@id": "https://seunghui.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://seunghui.com/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://seunghui.com/#person",
+      "name": "차승희",
+      "alternateName": [
+        "차승희 박사",
+        "Seunghui Cha"
+      ],
+      "url": "https://seunghui.com/",
+      "image": "https://seunghui.com/images/profile.jpg",
+      "jobTitle": [
+        "AI 융합 교육 전문가",
+        "대학교 컴퓨터공학 겸임교수"
+      ],
+      "description": "컴퓨터공학과 교육공학을 융합한 AI 교육 전문가로 기업·대학·공공기관 대상 생성형 AI, AI 에이전트, AX, 업무 자동화, 바이브 코딩, 로컬 LLM 및 혁신 교수법 교육을 제공합니다.",
+      "knowsAbout": [
+        "인공지능",
+        "컴퓨터공학",
+        "교육공학",
+        "생성형 AI",
+        "AI 에이전트",
+        "바이브 코딩",
+        "AI 전환(AX)",
+        "업무 자동화",
+        "로컬 LLM",
+        "RAG",
+        "AI 기반 혁신 교수법",
+        "AI 활용 연구 및 논문 작성",
+        "AI 데이터 분석",
+        "AI 의료데이터 처리"
+      ],
+      "sameAs": [
+        "https://www.yes24.com/product/author/521124",
+        "https://hooh.kr/sub/teacher/view.asp?m_idx=43838"
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "학위",
+          "name": "컴퓨터공학 박사"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "학위",
+          "name": "정보처리교육 석사"
+        }
+      ],
+      "subjectOf": [
+        {
+          "@type": "WebPage",
+          "url": "https://www.fntoday.co.kr/news/articleViewAmp.html?idxno=388896",
+          "name": "파이낸스투데이 교육 보도"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://www.lecturernews.com/news/articleView.html?idxno=213989",
+          "name": "한국강사신문 · 데이터 비교 분석 자동화"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://www.lecturernews.com/news/articleView.html?idxno=200187",
+          "name": "한국강사신문 · 재설계의 3단계 공식"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://seunghui.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "차승희 박사는 어떤 AI 교육 전문가인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "컴퓨터공학 박사이자 교육공학 박사과정을 수료한 AI 융합 교육 전문가입니다. 영남대학교 컴퓨터공학과 겸임교수, DGIST 연구 경험을 바탕으로 기업·대학·공공기관 대상 실무 교육을 진행합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기업 임직원 대상 AI 업무 자동화와 AX 교육이 가능한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가능합니다. 생성형 AI, AI 에이전트, 문서·데이터 자동화 등 기관의 업무 환경과 교육 목표에 맞는 실습 과정으로 협의합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "대학 교수 대상 생성형 AI 혁신 교수법 특강이 가능한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가능합니다. 교과목 수업설계, 강의자료 제작, 평가도구 및 AI 기반 학습지원 등 교수자의 실제 교육 상황을 중심으로 구성합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "코딩을 모르는 사람도 바이브 코딩이나 AI 교육에 참여할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입문자는 노코드·로우코드와 기초 실습부터, 경험자는 웹앱 개발·에이전트 설계 등 심화 활동으로 맞춤 구성할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "로컬 LLM과 RAG 챗봇 실습도 가능한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가능합니다. 자료 기반 챗봇 및 맞춤형 AI 서비스를 구축하는 실습을 기기 사양과 보안 조건에 맞춰 협의합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 교육은 온라인 또는 오프라인으로 진행할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "온라인·오프라인 강의 및 교육 콘텐츠 제작이 가능합니다. 구체적인 시간과 장소, 인원, 도구는 문의 후 협의합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "강의 시간, 비용, 실습 환경은 어떻게 결정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "교육 대상, 인원, 희망 일정, 강의 시간, 주제, 기관의 AI 도구·보안 환경을 알려주시면 맞춤형 교육 구성을 협의합니다. 비용은 조건에 따라 별도 안내합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "강의 의뢰와 포트폴리오 확인은 어디에서 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "홈페이지의 맞춤형 교육 문의 양식 또는 이메일로 연락할 수 있습니다. 강의 포트폴리오와 공개 교육 사례는 홈페이지에서 확인할 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
 }
-    </script>
+</script>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">본문 바로가기</a>
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="주 메뉴">
         <div class="container">
             <div class="nav-brand">차승희 박사</div>
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="main-nav">
                 <li><a href="#about">소개</a></li>
                 <li><a href="#why">차별점</a></li>
                 <li><a href="#style">강의 스타일</a></li>
                 <li><a href="#fields">강의 분야</a></li>
                 <li><a href="#experience">이력</a></li>
+                <li><a href="#resources">실적·저서</a></li>
+                <li><a href="#faq">FAQ</a></li>
                 <li><a href="#contact" class="btn-nav">강의 문의</a></li>
             </ul>
-            <button class="nav-toggle" aria-label="메뉴 열기">
+            <button class="nav-toggle" aria-label="메뉴 열기" aria-controls="main-nav" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -94,6 +221,7 @@
         </div>
     </nav>
 
+    <main id="main-content">
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
@@ -103,7 +231,7 @@
                     <h1 class="hero-title">차승희 박사<br>AI 융합 교육 전문가</h1>
                     <p class="hero-description">
                         <strong>배우는 AI에서, 일하는 AI로.</strong><br>
-                        생성형 AI부터 AI 에이전트, 업무 자동화, AI 기반 교수법까지 현장에서 바로 활용하는 실전 AI 교육
+                        생성형 AI부터 AI 에이전트, 업무 자동화, AI 기반 교수법까지<br>현장에서 바로 활용하는 실전 AI 교육
                     </p>
                     <ul class="hero-credentials">
                         <li><i class="fas fa-graduation-cap"></i> 공학 박사 (컴퓨터공학 박사)</li>
@@ -116,16 +244,16 @@
                     </p>
                     <div class="hero-buttons">
                         <a href="#contact" class="btn btn-primary">맞춤형 교육 문의</a>
-                        <a href="https://gamma.app/docs/-g0et8bkntwfq7oh?mode=doc" target="_blank" class="btn btn-secondary">강의 포트폴리오</a>
+                        <a href="https://gamma.app/docs/-g0et8bkntwfq7oh?mode=doc" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">강의 포트폴리오</a>
                     </div>
                     <div class="hero-social">
-                        <a href="https://creator5684.tistory.com" target="_blank" aria-label="티스토리">
+                        <a href="https://creator5684.tistory.com" target="_blank" rel="noopener noreferrer" aria-label="티스토리">
                             <i class="fas fa-blog"></i>
                         </a>
-                        <a href="https://blog.naver.com/khkceh" target="_blank" aria-label="네이버 블로그">
+                        <a href="https://blog.naver.com/khkceh" target="_blank" rel="noopener noreferrer" aria-label="네이버 블로그">
                             <i class="fab fa-blogger-b"></i>
                         </a>
-                        <a href="https://buly.kr/8IxJsWW" target="_blank" aria-label="유튜브">
+                        <a href="https://buly.kr/8IxJsWW" target="_blank" rel="noopener noreferrer" aria-label="유튜브">
                             <i class="fab fa-youtube"></i>
                         </a>
                         <a href="mailto:seunghui@ynu.ac.kr" aria-label="이메일">
@@ -135,7 +263,7 @@
                 </div>
                 <div class="hero-image">
                     <div class="image-wrapper">
-                        <img src="images/profile.jpg" alt="차승희 박사">
+                        <img src="images/profile.jpg" alt="차승희 박사 AI 융합 교육 전문가 프로필" width="963" height="1024" fetchpriority="high" decoding="async">
                     </div>
                 </div>
             </div>
@@ -289,6 +417,7 @@
                     </div>
                     <h3>AI 에이전트 및 AX</h3>
                     <p>AI Agent, 멀티 에이전트, 기업 AI 전환 및 업무혁신</p>
+                    <a class="course-link" href="programs/ai-agent-ax.html">AI 에이전트 및 AX 교육 상세보기 <span aria-hidden="true">→</span></a>
                 </div>
 
                 <div class="field-card">
@@ -297,6 +426,7 @@
                     </div>
                     <h3>생성형 AI 업무 자동화</h3>
                     <p>ChatGPT, Claude, Copilot, Apps Script 기반 자동화</p>
+                    <a class="course-link" href="programs/generative-ai-automation.html">생성형 AI 업무 자동화 교육 상세보기 <span aria-hidden="true">→</span></a>
                 </div>
 
                 <div class="field-card">
@@ -305,6 +435,7 @@
                     </div>
                     <h3>바이브 코딩</h3>
                     <p>개발자·비개발자를 위한 AI 기반 웹앱 및 업무 도구 제작</p>
+                    <a class="course-link" href="programs/vibe-coding.html">바이브 코딩 교육 상세보기 <span aria-hidden="true">→</span></a>
                 </div>
 
                 <div class="field-card">
@@ -313,6 +444,7 @@
                     </div>
                     <h3>AI 기반 혁신 교수법</h3>
                     <p>대학 교원 연수, 교육공학 기반 수업설계 및 학습지원</p>
+                    <a class="course-link" href="programs/ai-teaching.html">AI 기반 혁신 교수법 교육 상세보기 <span aria-hidden="true">→</span></a>
                 </div>
 
                 <div class="field-card">
@@ -321,6 +453,7 @@
                     </div>
                     <h3>로컬 LLM 및 RAG</h3>
                     <p>교과목 및 기업 업무 맞춤형 AI 서비스 구축</p>
+                    <a class="course-link" href="programs/local-llm-rag.html">로컬 LLM 및 RAG 교육 상세보기 <span aria-hidden="true">→</span></a>
                 </div>
 
                 <div class="field-card">
@@ -329,6 +462,7 @@
                     </div>
                     <h3>AI 활용 연구 및 논문 작성</h3>
                     <p>문헌 연구, 연구 에이전트 및 연구 업무 자동화</p>
+                    <a class="course-link" href="programs/ai-research.html">AI 활용 연구 및 논문 작성 교육 상세보기 <span aria-hidden="true">→</span></a>
                 </div>
 
                 <div class="field-card">
@@ -337,6 +471,7 @@
                     </div>
                     <h3>생성형 AI 활용 교육</h3>
                     <p>AI 리터러시, 프롬프트 설계, 맞춤형 실무 활용</p>
+                    <a class="course-link" href="programs/generative-ai.html">생성형 AI 활용 교육 상세보기 <span aria-hidden="true">→</span></a>
                 </div>
 
                 <div class="field-card">
@@ -345,6 +480,7 @@
                     </div>
                     <h3>AI·데이터 분석</h3>
                     <p>Excel 자동화, 데이터 분석, 의료데이터 및 컴퓨터공학</p>
+                    <a class="course-link" href="programs/ai-data-analysis.html">AI·데이터 분석 교육 상세보기 <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </div>
@@ -426,6 +562,11 @@
         </div>
     </section>
 
+    <section class="geo-section" id="resources"><div class="container"><div class="section-header"><h2>교육·연구 실적과 전문 저서</h2><p class="section-subtitle">공개 교육 사례, 연구 활동, AI·GEO 관련 저술</p></div><div class="geo-grid">
+<article class="geo-card"><h3>강의 및 연구 활동</h3><p>영남대학교, 한국기술교육대학교, DGIST, 라인원격평생교육원과 공개 교육 사례를 확인하세요.</p><p><a href="https://www.fntoday.co.kr/news/articleViewAmp.html?idxno=388896" target="_blank" rel="noopener noreferrer">실제 교육 보도 <span aria-hidden="true">↗</span></a></p><a class="course-link" href="experience.html">공개 강의·연구 실적 보기 →</a></article>
+<article class="geo-card"><h3>AI·GEO 전문 저서</h3><p>『AI가 고객을 데려오는 시대: GEO마케팅 완전정복』, 『생성형 AI 활용 업무혁신』 등 공저 도서.</p><p><a href="https://www.yes24.com/product/author/521124" target="_blank" rel="noopener noreferrer">YES24 저자 프로필 <span aria-hidden="true">↗</span></a></p><a class="course-link" href="insights.html">저서 및 칼럼 보기 →</a></article>
+<article class="geo-card"><h3>AI 재설계 전략 칼럼</h3><p>한국강사신문에서 공개된 실무 중심 AI 전략 연재 칼럼입니다.</p><p><a href="https://www.lecturernews.com/news/articleView.html?idxno=213989" target="_blank" rel="noopener noreferrer">데이터 비교 분석 자동화 <span aria-hidden="true">↗</span></a></p><p><a href="https://www.lecturernews.com/news/articleView.html?idxno=200187" target="_blank" rel="noopener noreferrer">재설계의 3단계 공식 <span aria-hidden="true">↗</span></a></p><a class="course-link" href="insights.html">연재 칼럼 소개 →</a></article></div></div></section>
+    <section class="geo-section faq-section" id="faq"><div class="container"><div class="section-header"><h2>AI 강의 의뢰 자주 묻는 질문</h2><p class="section-subtitle">교육 담당자를 위한 안내</p></div><div class="faq-list"><article class="faq-item"><h3>차승희 박사는 어떤 AI 교육 전문가인가요?</h3><p>컴퓨터공학 박사이자 교육공학 박사과정을 수료한 AI 융합 교육 전문가입니다. 영남대학교 컴퓨터공학과 겸임교수, DGIST 연구 경험을 바탕으로 기업·대학·공공기관 대상 실무 교육을 진행합니다.</p></article><article class="faq-item"><h3>기업 임직원 대상 AI 업무 자동화와 AX 교육이 가능한가요?</h3><p>가능합니다. 생성형 AI, AI 에이전트, 문서·데이터 자동화 등 기관의 업무 환경과 교육 목표에 맞는 실습 과정으로 협의합니다.</p></article><article class="faq-item"><h3>대학 교수 대상 생성형 AI 혁신 교수법 특강이 가능한가요?</h3><p>가능합니다. 교과목 수업설계, 강의자료 제작, 평가도구 및 AI 기반 학습지원 등 교수자의 실제 교육 상황을 중심으로 구성합니다.</p></article><article class="faq-item"><h3>코딩을 모르는 사람도 바이브 코딩이나 AI 교육에 참여할 수 있나요?</h3><p>입문자는 노코드·로우코드와 기초 실습부터, 경험자는 웹앱 개발·에이전트 설계 등 심화 활동으로 맞춤 구성할 수 있습니다.</p></article><article class="faq-item"><h3>로컬 LLM과 RAG 챗봇 실습도 가능한가요?</h3><p>가능합니다. 자료 기반 챗봇 및 맞춤형 AI 서비스를 구축하는 실습을 기기 사양과 보안 조건에 맞춰 협의합니다.</p></article><article class="faq-item"><h3>AI 교육은 온라인 또는 오프라인으로 진행할 수 있나요?</h3><p>온라인·오프라인 강의 및 교육 콘텐츠 제작이 가능합니다. 구체적인 시간과 장소, 인원, 도구는 문의 후 협의합니다.</p></article><article class="faq-item"><h3>강의 시간, 비용, 실습 환경은 어떻게 결정하나요?</h3><p>교육 대상, 인원, 희망 일정, 강의 시간, 주제, 기관의 AI 도구·보안 환경을 알려주시면 맞춤형 교육 구성을 협의합니다. 비용은 조건에 따라 별도 안내합니다.</p></article><article class="faq-item"><h3>강의 의뢰와 포트폴리오 확인은 어디에서 하나요?</h3><p>홈페이지의 맞춤형 교육 문의 양식 또는 이메일로 연락할 수 있습니다. 강의 포트폴리오와 공개 교육 사례는 홈페이지에서 확인할 수 있습니다.</p></article></div></div></section>
     <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">
@@ -492,13 +633,14 @@
                     <div class="info-card">
                         <i class="fas fa-file-alt"></i>
                         <h3>포트폴리오</h3>
-                        <a href="https://gamma.app/docs/-g0et8bkntwfq7oh?mode=doc" target="_blank">상세보기 →</a>
+                        <a href="https://gamma.app/docs/-g0et8bkntwfq7oh?mode=doc" target="_blank" rel="noopener noreferrer">상세보기 →</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    </main>
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
@@ -517,30 +659,33 @@
                         <li><a href="#about">소개</a></li>
                         <li><a href="#why">차별점</a></li>
                         <li><a href="#fields">강의 분야</a></li>
+                        <li><a href="experience.html">강의·연구 실적</a></li>
+                        <li><a href="insights.html">저서·칼럼</a></li>
+                        <li><a href="#faq">FAQ</a></li>
                         <li><a href="#contact">문의하기</a></li>
                     </ul>
                 </div>
                 <div class="footer-social">
                     <h4>소셜 미디어</h4>
                     <div class="social-links">
-                        <a href="https://creator5684.tistory.com" target="_blank" aria-label="티스토리">
+                        <a href="https://creator5684.tistory.com" target="_blank" rel="noopener noreferrer" aria-label="티스토리">
                             <i class="fas fa-blog"></i> 티스토리
                         </a>
-                        <a href="https://blog.naver.com/khkceh" target="_blank" aria-label="네이버 블로그">
+                        <a href="https://blog.naver.com/khkceh" target="_blank" rel="noopener noreferrer" aria-label="네이버 블로그">
                             <i class="fab fa-blogger-b"></i> 네이버 블로그
                         </a>
-                        <a href="https://buly.kr/8IxJsWW" target="_blank" aria-label="유튜브">
+                        <a href="https://buly.kr/8IxJsWW" target="_blank" rel="noopener noreferrer" aria-label="유튜브">
                             <i class="fab fa-youtube"></i> 유튜브
                         </a>
-                        <a href="https://gamma.app/docs/-g0et8bkntwfq7oh?mode=doc" target="_blank" aria-label="포트폴리오">
+                        <a href="https://gamma.app/docs/-g0et8bkntwfq7oh?mode=doc" target="_blank" rel="noopener noreferrer" aria-label="포트폴리오">
                             <i class="fas fa-file-alt"></i> 포트폴리오
                         </a>
                         <!-- AI Talker temporarily hidden
-                        <a href="https://aitalker.co.kr/seunghui" target="_blank" aria-label="AI Talker">
+                        <a href="https://aitalker.co.kr/seunghui" target="_blank" rel="noopener noreferrer" aria-label="AI Talker">
                             <i class="fas fa-robot"></i> AI Talker
                         </a>
                         -->
-                        <a href="https://litt.ly/victory_ai" target="_blank" aria-label="개인 명함">
+                        <a href="https://litt.ly/victory_ai" target="_blank" rel="noopener noreferrer" aria-label="개인 명함">
                             <i class="fas fa-id-card"></i> 개인 명함
                         </a>
                     </div>
