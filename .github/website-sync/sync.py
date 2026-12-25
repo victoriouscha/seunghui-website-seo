@@ -296,6 +296,10 @@ def validate(root,records,aliases=None):
     sitemap={x.text for x in ET.parse(root/'sitemap.xml').findall('.//{*}loc')}
     if sitemap!=canon: fail('사이트맵과 canonical 불일치')
     exp=lh.fromstring(read(root,'experience.html'))
+    planned=sum(r['status']=='예정' for r in records)
+    expected=f'차승희 박사의 교육 및 특강 이력 {len(records)-planned}건, 예정 교육 {planned}건, 학위논문, 국제 학술대회 논문, GEO 마케팅 자문 및 평가위원 활동.'
+    if exp.xpath('string(//h1/following-sibling::p[1])')!=expected or exp.xpath('string(//meta[@name="description"]/@content)')!=expected:
+        fail('교육 실적 요약과 등록 건수 불일치')
     ids={x.get('id') for x in exp.xpath('//article[@data-portfolio-record]')}
     if ids!={x['id'] for x in records}: fail('교육 목록/원본 불일치')
     if not exp.xpath('//*[@id="portfolio-filter"]'): fail('검색 기능 누락')
@@ -335,6 +339,8 @@ def sync(root,source):
     if n!=1: fail('교육 목록 교체 지점 누락')
     description=f'차승희 박사의 교육 및 특강 이력 {count}건, 예정 교육 {planned}건, 학위논문, 국제 학술대회 논문, GEO 마케팅 자문 및 평가위원 활동.'
     experience=set_meta(experience,description)
+    experience,n=re.subn(r'(<h1>교육·연구 활동 및 공개 강의 실적</h1><p>).*?(</p>)',lambda m:m[1]+esc(description)+m[2],experience,count=1,flags=re.S)
+    if n!=1: fail('교육 실적 요약 갱신 지점 누락')
     def exp_schema(j):
         for a in j['@graph']:
             if a.get('@type')=='WebPage': a.update(description=description,dateModified=today)
