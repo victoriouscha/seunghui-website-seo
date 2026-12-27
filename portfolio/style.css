@@ -1,0 +1,57 @@
+/* Portfolio-specific styling: inherit the public site's green identity. */
+.p-page .detail-header nav a[aria-current=page]{color:#166534;text-decoration:underline;text-underline-offset:5px}
+.p-page .p-hero{background:linear-gradient(120deg,#14532d,#15803d);color:#fff;padding:38px 0 56px}
+.p-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);align-items:center;gap:48px}
+.p-kicker{color:#dcfce7;font-weight:700;font-size:1.05rem;margin-bottom:12px}
+.p-hero h1{font-size:clamp(2.35rem,5vw,4rem);line-height:1.2;font-weight:800;letter-spacing:-.035em;margin-bottom:20px}
+.p-hero h1 span{color:#fef08a}
+.p-hero-copy{font-size:clamp(1.05rem,2vw,1.35rem);max-width:680px;line-height:1.65;margin-bottom:18px}
+.p-hero-sub{color:#dcfce7;line-height:1.75;margin-bottom:24px}
+.p-actions{display:flex;flex-wrap:wrap;gap:12px}
+.p-actions .btn-primary{background:#fff;color:#14532d;border:2px solid #fff}
+.p-actions .btn-secondary{border:2px solid #fff;color:#fff;background:transparent}
+.p-actions .btn-secondary:hover{background:#fff;color:#14532d}
+.p-photo{margin:0;padding:10px;background:#fff;color:#14532d;border-radius:18px;box-shadow:0 16px 34px #052e1655;max-width:320px}
+.p-photo img{display:block;width:100%;height:auto;border-radius:12px}
+.p-photo figcaption{text-align:center;font-size:.85rem;padding:8px 4px 2px;font-weight:600}
+.p-jump{padding-top:24px;padding-bottom:0}
+.p-page .p-jump .portfolio-jump{margin:0}
+.p-section{padding:54px 0;scroll-margin-top:20px}
+.p-tint{background:#f0fdf4}
+.p-heading{margin-bottom:27px}
+.p-heading h2{color:#14532d;font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.3;margin-bottom:10px;letter-spacing:-.02em}
+.p-heading p,.p-note{color:#4b5563;line-height:1.75}
+.p-grid{display:grid;gap:18px}
+.p-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.p-cases{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-card,.p-case{background:#fff;border:1px solid #d5e5da;border-radius:14px;padding:24px;box-shadow:var(--shadow-sm)}
+.p-card h3,.p-case h3,.p-subheading,.p-callout h3{font-size:1.2rem;color:#14532d;line-height:1.45;margin-bottom:12px}
+.p-card p,.p-case p{margin-bottom:10px}
+.p-card p:last-child,.p-case p:last-child{margin-bottom:0}
+.p-card ul{padding-left:20px}
+.p-card li+li{margin-top:6px}
+.p-dl{display:grid;grid-template-columns:88px 1fr;gap:9px 12px}
+.p-dl dt{font-weight:700;color:#14532d}
+.p-case{display:flex;flex-direction:column;align-items:flex-start}
+.p-label{font-size:.86rem;color:#166534;font-weight:700}
+.p-case-title{font-weight:700}
+.p-facts{display:flex;flex-wrap:wrap;gap:7px}
+.p-facts span{background:#e7f8ec;color:#14532d;border-radius:6px;padding:3px 8px;font-weight:600;font-size:.83rem}
+.p-case .p-link{margin-top:auto;padding-top:10px}
+.p-page .p-section a:not(.btn){color:#166534;text-decoration:underline;text-underline-offset:3px}
+.p-link{font-weight:700}
+.p-note{font-size:.9rem;margin-top:18px}
+.p-callout{border:1px solid #c9e2d0;background:white;border-radius:14px;padding:24px;margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.p-callout h3{margin-bottom:5px}
+.p-callout .btn{flex-shrink:0}
+.p-subheading{margin:28px 0 14px}
+.p-books{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.p-books li{background:white;border:1px solid #d5e5da;border-radius:12px;padding:18px 20px;border-left:4px solid #16a34a}
+.p-books h3{font-size:1.05rem;margin-bottom:6px}
+.p-books .p-label{margin-bottom:5px}
+.p-quote{background:#f0fdf4;border-left:4px solid #16a34a;border-radius:8px;margin:25px 0 12px;padding:22px 24px;font-size:1.25rem;color:#14532d;font-weight:700}
+.p-quote cite{display:block;font-style:normal;font-size:.88rem;color:#4b5563;margin-top:8px;font-weight:400}
+.p-sources{padding-left:20px;line-height:1.95}
+@media(max-width:880px){.p-cases{grid-template-columns:repeat(2,minmax(0,1fr))}.p-hero-grid{gap:28px;grid-template-columns:minmax(0,1fr) minmax(200px,265px)}}
+@media(max-width:620px){.p-hero-grid,.p-two,.p-cases,.p-books{grid-template-columns:minmax(0,1fr)}.p-photo{max-width:225px}.p-section{padding:38px 0}.p-card,.p-case,.p-callout{padding:18px}.p-callout{align-items:flex-start;flex-direction:column;gap:12px}.p-page .p-hero{padding:25px 0 32px}.p-hero-copy{font-size:1.05rem}.p-actions .btn{padding:12px 18px}.p-dl{grid-template-columns:70px 1fr}}
+@media(prefers-reduced-motion:reduce){.p-page{scroll-behavior:auto}.p-page *{transition:none!important}}
