@@ -38,6 +38,7 @@ jobs:
       id-token: write
     outputs:
       publish: ${{ steps.decision.outputs.publish }}
+      indexnow_plan: ${{ steps.indexnow_artifact.outcome == 'success' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -47,6 +48,8 @@ jobs:
           python-version: '3.12'
       - name: Install minimal dependencies
         run: python -m pip install -r .github/website-sync/requirements.txt
+      - name: Test IndexNow logic offline
+        run: PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s .github/website-sync -p test_indexnow.py
       - name: Authenticate to Google Drive using WIF
         if: github.event_name != 'push'
         id: auth
@@ -109,6 +112,22 @@ jobs:
           mkdir -p "$RUNNER_TEMP/public-site"
           cp -a index.html experience.html insights.html robots.txt sitemap.xml llms.txt css js images programs training audiences guides portfolio "$RUNNER_TEMP/public-site/"
           if [[ -f CNAME ]]; then cp CNAME "$RUNNER_TEMP/public-site/"; fi
+      - name: Prepare changed URLs and final sitemap (public site only)
+        id: indexnow
+        if: steps.decision.outputs.publish == 'true'
+        continue-on-error: true
+        run: |
+          python .github/website-sync/indexnow.py plan --stage "$RUNNER_TEMP/public-site" --output "$RUNNER_TEMP/indexnow-plan.json"
+      - name: Store IndexNow plan separately from Pages
+        id: indexnow_artifact
+        if: steps.decision.outputs.publish == 'true' && steps.indexnow.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/indexnow-plan.json
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-pages-artifact@v3
         if: steps.decision.outputs.publish == 'true'
         with:
@@ -130,3 +149,42 @@ jobs:
         id: deploy
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+  notify_search_engines:
+    # Neither preview, a failed deploy, nor a branch run can submit URLs.
+    if: github.ref == 'refs/heads/main' && needs.sync.outputs.indexnow_plan == 'true' && needs.deploy.result == 'success'
+    needs: [sync, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/indexnow
+      - name: Notify IndexNow only after live checks
+        run: |
+          set -o pipefail
+          python .github/website-sync/indexnow.py notify --plan "$RUNNER_TEMP/indexnow/indexnow-plan.json" | tee "$RUNNER_TEMP/indexnow-result.log"
+      - name: Report search notification outcome
+        if: always()
+        run: |
+          {
+            echo '### IndexNow (separate from Pages deployment)'
+            if [[ -f "$RUNNER_TEMP/indexnow-result.log" ]]; then
+              echo '~~~'
+              cat "$RUNNER_TEMP/indexnow-result.log"
+              echo '~~~'
+            else
+              echo 'Notification could not run. Inspect the job logs; do not assume submission.'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
