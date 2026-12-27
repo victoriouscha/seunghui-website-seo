@@ -19,15 +19,6 @@
 4. 기존 Genspark 연결 DNS 레코드를 캡처 또는 기록해 두고, 개인 GitHub 계정 Settings → Pages → Add a domain에서 `seunghui.com`의 소유권 인증을 진행합니다. GitHub가 발급하는 TXT 값을 실제 DNS 관리툴에 입력합니다. 기존 Search Console 인증 TXT와 이메일 관련 레코드는 유지합니다.
 5. 저장소 Settings → Pages → Custom domain에 `seunghui.com`을 입력하고 저장합니다. 브랜치 배포에서는 GitHub가 `CNAME` 파일을 생성합니다. 이 파일은 임시 배포 테스트를 방해하지 않도록 ZIP에 미리 넣지 않았습니다. 이후 소스 변경 시 이 파일을 삭제하지 마세요.
 6. 가비아 DNS 관리툴(또는 실제 권한 있는 DNS 제공업체)에서 기존 웹사이트용 충돌 레코드만 변경합니다. 메일용 MX/TXT 등은 그대로 유지합니다. GitHub 공식 문서에서 최신값을 확인하세요.
-
-| 타입 | 호스트 | 값 |
-|---|---|---|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| CNAME | www | 실제 GitHub아이디.github.io. |
-
 7. DNS 검사와 인증서 발급이 완료되면 Enforce HTTPS를 활성화합니다. `https://seunghui.com/`·`https://www.seunghui.com/` 및 HTTP 리디렉션을 확인합니다. 기존 호스팅은 DNS 전파 및 검증 완료까지 유지합니다. 실패하면 기록해 둔 기존 DNS 레코드로 복구할 수 있습니다.
 8. 문의 양식은 기존 FormSubmit.co를 사용합니다. 실제 사용자 승인 후 테스트 문의 1건을 보내 이메일 수신/스팸함/서비스 인증 요구 여부를 확인합니다. 기존 양식은 CAPTCHA가 비활성화되어 있으므로 스팸 방지 및 개인정보 처리에 대한 별도 점검을 권장합니다.
 9. Google Search Console에서 기존 도메인 속성을 유지하고 URL 검사, 사이트맵 제출(`https://seunghui.com/sitemap.xml`), 색인 요청, 검색어·노출·클릭·평균 순위 모니터링을 진행합니다. 새 도메인이 아니므로 주소 변경 도구를 사용하지 않습니다.
