@@ -36,6 +36,7 @@
 
 기업 임직원, 대학생, 교수·교원, 공무원 및 연구자를 위한 맞춤형 교육을 제공하며, AI 관련 연구, 전문 저서 집필, 칼럼 및 자문 활동을 이어가고 있습니다.
 
+- [강의 포트폴리오](https://seunghui.com/portfolio/)
 - [교육 실적·연구·자문 활동](https://seunghui.com/experience.html)
 - [전문 저서 및 칼럼](https://seunghui.com/insights.html)
 - [YES24 저자 프로필](https://www.yes24.com/product/author/521124)

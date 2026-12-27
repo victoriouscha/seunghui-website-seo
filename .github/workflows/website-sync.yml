@@ -21,6 +21,7 @@ on:
       - 'programs/**'
       - 'audiences/**'
       - 'guides/**'
+      - 'portfolio/**'
       - '.github/website-sync/**'
 
 concurrency:
@@ -106,7 +107,7 @@ jobs:
         if: steps.decision.outputs.publish == 'true'
         run: |
           mkdir -p "$RUNNER_TEMP/public-site"
-          cp -a index.html experience.html insights.html robots.txt sitemap.xml llms.txt css js images programs training audiences guides "$RUNNER_TEMP/public-site/"
+          cp -a index.html experience.html insights.html robots.txt sitemap.xml llms.txt css js images programs training audiences guides portfolio "$RUNNER_TEMP/public-site/"
           if [[ -f CNAME ]]; then cp CNAME "$RUNNER_TEMP/public-site/"; fi
       - uses: actions/upload-pages-artifact@v3
         if: steps.decision.outputs.publish == 'true'
