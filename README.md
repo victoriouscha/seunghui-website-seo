@@ -13,6 +13,7 @@
 
 - 컴퓨터공학 박사
 - 교육학 박사과정 수료(교육공학 전공)
+- 정보처리교육 석사
 - 영남대학교 컴퓨터공학과 겸임교수 — SW 및 AI 교육
 - 서울과학기술대학교 산업공학과 외래교수 — 파이썬 프로그래밍 교육
 - 한국기술교육대학교 AI 활용 교육
@@ -41,7 +42,7 @@
 
 ## About Dr. Seunghui Cha
 
-Dr. Seunghui Cha is an AI educator and researcher with a Ph.D. in Computer Engineering and completed doctoral coursework in Educational Technology. Her work focuses on practical generative AI, AI agents, workflow automation, AI transformation, and AI-enhanced teaching and research.
+Dr. Seunghui Cha is an AI educator and researcher with a Ph.D. in Computer Engineering and completed doctoral coursework in Educational Technology. Dr. Cha’s work focuses on practical generative AI, AI agents, workflow automation, AI transformation, and AI-enhanced teaching and research.
 
 For professional training, lectures, collaboration, and inquiries, please visit **[seunghui.com](https://seunghui.com/)**.
 
