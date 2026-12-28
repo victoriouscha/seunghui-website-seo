@@ -291,7 +291,19 @@ def validate(root,records,aliases=None):
         else:
             if canonical in canon: fail('HTML canonical 중복: '+p.name)
             canon.add(canonical)
-        for js in tree.xpath('//script[@type="application/ld+json"]/text()'): json.loads(js)
+        for js in tree.xpath('//script[@type="application/ld+json"]/text()'):
+            schema=json.loads(js)
+            nodes=schema if isinstance(schema,list) else schema.get('@graph',[schema])
+            for node in nodes:
+                if node.get('@type')!='ProfilePage': continue
+                for field in ('dateCreated','dateModified'):
+                    if field not in node: continue
+                    value=node[field]
+                    try:
+                        if not isinstance(value,str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})',value): raise ValueError()
+                        datetime.fromisoformat(value.replace('Z','+00:00'))
+                    except ValueError:
+                        fail('ProfilePage '+field+' DateTime 검증 실패: '+p.relative_to(root).as_posix())
         for ref in tree.xpath('//@href | //@src'):
             u=urlsplit(ref)
             if u.scheme or u.netloc or not u.path or u.path.startswith('/'): continue
